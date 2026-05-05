@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTL Bus Live Tracker</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Google Fonts – clean sans-serif for TV readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Top bar ─────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      <span class="logo-rtl">RTL</span>
+      <span class="logo-label">Bus Live Tracker</span>
+    </div>
+    <div class="topbar-clock" id="clock">00:00:00</div>
+    <div class="topbar-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Connecting…</span>
+    </div>
+  </header>
+
+  <!-- ── Main layout ─────────────────────────────────────── -->
+  <main class="layout">
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Right sidebar -->
+    <aside class="sidebar">
+
+      <!-- Active buses summary -->
+      <section class="panel" id="panelSummary">
+        <h2 class="panel-title">Active Buses</h2>
+        <div class="big-number" id="busCount">–</div>
+        <p class="panel-sub" id="lastUpdate">Last update: –</p>
+      </section>
+
+      <!-- Route list -->
+      <section class="panel" id="panelRoutes">
+        <h2 class="panel-title">Routes</h2>
+        <ul class="route-list" id="routeList">
+          <li class="route-item skeleton">Loading routes…</li>
+        </ul>
+      </section>
+
+      <!-- Legend -->
+      <section class="panel" id="panelLegend">
+        <h2 class="panel-title">Legend</h2>
+        <ul class="legend-list">
+          <li><span class="legend-icon bus-icon-demo"></span> Active bus</li>
+          <li><span class="legend-icon stop-icon-demo"></span> Bus stop</li>
+        </ul>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ── Error overlay ───────────────────────────────────── -->
+  <div class="error-overlay hidden" id="errorOverlay">
+    <div class="error-box">
+      <p id="errorMsg">Unable to reach RTL API</p>
+      <p class="error-sub">Retrying automatically…</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
